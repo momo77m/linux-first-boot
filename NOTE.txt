@@ -1,0 +1,58 @@
+LINUX-FIRST-BOOT - USAGE NOTE
+==============================
+
+Tool Name: linux-first-boot
+Language:  Python (>= 3.9, zero external dependencies)
+Target OS: Linux
+
+1. WHAT IT DOES
+---------------
+linux-first-boot detects, records, and reports when a Linux system was
+first started or installed. It checks:
+- Marker file: /var/lib/linux-first-boot/first-boot.json
+- Root filesystem (/) birth time via stat
+- /etc/machine-id timestamp
+- Package manager logs (/var/log/pacman.log, /var/log/dpkg.log)
+- Installer logs (/var/log/installer, /var/log/anaconda, /etc/os-release, /root)
+
+2. INSTALLATION
+---------------
+git clone https://github.com/<your-username>/linux-first-boot.git
+cd linux-first-boot
+pip install .
+
+Or run directly without installing:
+PYTHONPATH=src python3 -m linux_first_boot
+
+3. HOW TO USE
+-------------
+Show first-boot date and system age:
+  linux-first-boot
+
+Show all detected timestamp sources:
+  linux-first-boot --all
+
+Output as JSON:
+  linux-first-boot --json
+
+Record the current time as the first-boot marker (only writes if missing):
+  sudo linux-first-boot --record
+
+Overwrite an existing marker:
+  sudo linux-first-boot --record --force
+
+Use a custom marker file path:
+  linux-first-boot --record --marker-file ~/.local/share/first-boot.json
+  linux-first-boot --marker-file ~/.local/share/first-boot.json
+
+4. AUTO-RECORD ON FIRST BOOT (SYSTEMD)
+--------------------------------------
+sudo cp systemd/linux-first-boot.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now linux-first-boot.service
+
+5. PUSHING TO GITHUB
+--------------------
+Create an empty repository on https://github.com/new, then run:
+  git remote add origin https://github.com/<your-username>/linux-first-boot.git
+  git push -u origin main
