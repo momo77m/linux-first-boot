@@ -1,0 +1,12 @@
+[Unit]
+Description=Record Linux First Boot Timestamp
+ConditionPathExists=!/var/lib/linux-first-boot/first-boot.json
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/linux-first-boot --record
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
